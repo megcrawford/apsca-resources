@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Understanding your audit log statuses</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #1a1a1a;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+
+  h1 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+  h2 { font-size: 18px; font-weight: 600; margin-top: 36px; margin-bottom: 10px; border-bottom: 1px solid #e0e0e0; padding-bottom: 6px; }
+  h3 { font-size: 15px; font-weight: 600; margin-top: 20px; margin-bottom: 6px; }
+
+  p { margin: 0 0 12px; }
+  ol, ul { margin: 0 0 12px; padding-left: 24px; }
+  li { margin-bottom: 6px; }
+
+  .intro-note {
+    background: #f0f7ff;
+    border-left: 4px solid #0069d9;
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 24px;
+  }
+
+  .screenshot-placeholder {
+    background: #f5f5f5;
+    border: 1px dashed #bbb;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 10px 0 16px;
+    font-size: 13px;
+    color: #666;
+  }
+  .screenshot-placeholder::before {
+    content: "📷 ";
+  }
+
+  .tip {
+    background: #fffbea;
+    border-left: 4px solid #f5a623;
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    margin: 10px 0 16px;
+    font-size: 14px;
+  }
+
+  .warning {
+    background: #fff4f4;
+    border-left: 4px solid #d0021b;
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    margin: 10px 0 16px;
+    font-size: 14px;
+  }
+
+  /* Status badge styles */
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge-green  { background: #e0f7f0; color: #1a7a50; border: 1px solid #a3d9c0; }
+  .badge-yellow { background: #fffbea; color: #855a00; border: 1px solid #f5cc70; }
+  .badge-orange { background: #fff3e6; color: #834200; border: 1px solid #f5b870; }
+  .badge-red    { background: #fff0f0; color: #9e1a1a; border: 1px solid #f5a0a0; }
+  .badge-blue   { background: #f0f7ff; color: #0050a0; border: 1px solid #90c0f5; }
+  .badge-gray   { background: #f0f0f0; color: #444; border: 1px solid #ccc; }
+
+  /* Status table */
+  .status-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 14px;
+  }
+  .status-table th {
+    background: #f5f5f5;
+    font-weight: 600;
+    text-align: left;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+  }
+  .status-table td {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    vertical-align: top;
+  }
+  .status-table tr:hover td {
+    background: #fafafa;
+  }
+
+  /* Progress bar illustration */
+  .progress-bar-demo {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    background: #fafafa;
+    margin: 16px 0 24px;
+  }
+  .progress-bar-demo .bar-label {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 8px;
+  }
+  .progress-bar-wrap {
+    display: flex;
+    height: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #ccc;
+    margin-bottom: 12px;
+  }
+  .bar-seg {
+    height: 100%;
+  }
+  .bar-seg-green  { background: #27ae60; }
+  .bar-seg-yellow { background: #f5c842; }
+  .bar-seg-red    { background: #e74c3c; }
+  .bar-seg-gray   { background: #ddd; }
+  .progress-bar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+    color: #444;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-green  { background: #27ae60; }
+  .dot-yellow { background: #f5c842; }
+  .dot-red    { background: #e74c3c; }
+  .dot-gray   { background: #ddd; border: 1px solid #ccc; }
+
+  /* Section divider */
+  .section-divider {
+    border: none;
+    border-top: 1px solid #e8e8e8;
+    margin: 32px 0;
+  }
+
+  .meta { color: #666; font-size: 13px; margin-bottom: 24px; }
+
+  a { color: #0069d9; }
+</style>
+</head>
+<body>
+
+<h1>Understanding your audit log statuses</h1>
+<p class="meta">Article 2 of 5 · Auditor guide</p>
+
+<p>Each audit experience entry you submit has two separate status fields, and your overall audit log has its own status too. This article explains what each status means and what — if anything — you need to do.</p>
+
+<h2>The two status fields on every submission</h2>
+
+<p>When you view your Audit Log Activities table, you'll see two status columns for each entry:</p>
+
+<div class="screenshot-placeholder">Screenshot: the Audit Log Activities table showing both status columns — "Status" (APSCA approval) and "Firm Verification Status"</div>
+
+<table class="status-table">
+  <thead>
+    <tr>
+      <th>Column</th>
+      <th>What it tracks</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Status</strong></td>
+      <td>Whether APSCA has approved this submission</td>
+    </tr>
+    <tr>
+      <td><strong>Firm Verification Status</strong></td>
+      <td>Whether your associated firm has verified this submission</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>These two statuses are independent. A submission can be APSCA-approved before your firm verifies it, or vice versa.</p>
+
+<hr class="section-divider">
+
+<h2>APSCA approval statuses</h2>
+
+<p>The <strong>Status</strong> column reflects APSCA's review of your submission.</p>
+
+<table class="status-table">
+  <thead>
+    <tr>
+      <th style="width:180px">Status</th>
+      <th>What it means</th>
+      <th>What to do</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="badge badge-green">Approved</span></td>
+      <td>APSCA has accepted this submission. These days count toward your 20-day requirement.</td>
+      <td>Nothing required — wait for firm verification.</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-yellow">Pending Review</span></td>
+      <td>Your submission has been flagged for manual review by APSCA staff. This typically happens when you selected "Other" for a standard, brand, or firm, or when the system detected a potential duplicate.</td>
+      <td>No action needed from you. APSCA will review and notify you by email once a decision is made.</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-red">Rejected</span></td>
+      <td>APSCA was unable to approve this submission. The rejection reason will be included in the email notification you receive.</td>
+      <td>Review the rejection reason in the notification email. If the issue can be corrected, you may submit a new entry with updated information.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="tip">
+  <strong>How quickly will APSCA review my submission?</strong> Most submissions are auto-approved immediately. Submissions flagged for manual review (e.g. "Other" selected) will be reviewed by APSCA staff — allow additional processing time. You will receive an email when the review is complete.
+</div>
+
+<hr class="section-divider">
+
+<h2>Firm verification statuses</h2>
+
+<p>The <strong>Firm Verification Status</strong> column reflects whether your associated audit firm has verified your submission.</p>
+
+<table class="status-table">
+  <thead>
+    <tr>
+      <th style="width:180px">Status</th>
+      <th>What it means</th>
+      <th>What to do</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="badge badge-yellow">Needs Verification</span></td>
+      <td>Your submission is waiting for your firm to verify. This is the default status after an APSCA-approved submission.</td>
+      <td>Nothing required from you right now. Your firm's supervisors will receive email reminders to complete verification.</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-green">Verified</span></td>
+      <td>Your firm has confirmed this submission. These days are fully verified and count toward your total.</td>
+      <td>No action needed.</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-red">Unable to Verify</span></td>
+      <td>Your firm reviewed this submission but was unable to confirm it. You will receive an email with details.</td>
+      <td>Contact your firm supervisor for clarification. If the submission information is incorrect, you may need to submit a corrected entry.</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-blue">External Approver</span></td>
+      <td>You requested verification from an external approver (rather than an APSCA member firm). APSCA must approve the external approver before the link is sent to them.</td>
+      <td>Monitor your dashboard for status updates. APSCA will notify you once your approver request has been reviewed (allow 5–10 business days).</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="tip">
+  <strong>When does my firm get notified?</strong> Your firm's supervisors are notified automatically when you submit your log for verification (using the "Submit for Verification" button). If they haven't acted within 7 days, the system sends a reminder email. You don't need to chase them manually, though a friendly nudge never hurts.
+</div>
+
+<hr class="section-divider">
+
+<h2>Your overall audit log status</h2>
+
+<p>At the top of your Audit Log page, you'll see an overall status that reflects where you are in the process as a whole.</p>
+
+<div class="screenshot-placeholder">Screenshot: the overall audit log status badge near the top of the Audit Log Summary page</div>
+
+<table class="status-table">
+  <thead>
+    <tr>
+      <th style="width:200px">Status</th>
+      <th>What it means</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="badge badge-blue">In Progress</span></td>
+      <td>You are actively building your audit log. You have not yet reached 20 APSCA-approved days.</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-yellow">Awaiting Verification</span></td>
+      <td>You have submitted your audit log for firm verification and it is currently under review.</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-orange">Awaiting APSCA Review</span></td>
+      <td>Firm verification is complete and APSCA is conducting its final review before approving your log.</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-green">Approved</span></td>
+      <td>Your audit log has been fully approved. You are eligible to schedule your Part 3 exam.</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-red">Part 3 Waiting Period</span></td>
+      <td>You have failed Part 3 six or more times. Your audit log has been reset and you must complete a new 20-day requirement before retaking the exam.</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr class="section-divider">
+
+<h2>The progress bar</h2>
+
+<p>The progress bar on your Audit Log Summary page gives you a visual breakdown of your days toward the 20-day requirement. Different colours indicate different states:</p>
+
+<div class="progress-bar-demo">
+  <div class="bar-label">Example: 12 days submitted across different statuses</div>
+  <div class="progress-bar-wrap">
+    <div class="bar-seg bar-seg-green" style="width:35%"></div>
+    <div class="bar-seg bar-seg-yellow" style="width:20%"></div>
+    <div class="bar-seg bar-seg-red" style="width:5%"></div>
+    <div class="bar-seg bar-seg-gray" style="width:40%"></div>
+  </div>
+  <div class="progress-bar-legend">
+    <div class="legend-item"><div class="legend-dot dot-green"></div> Approved &amp; verified</div>
+    <div class="legend-item"><div class="legend-dot dot-yellow"></div> Pending review</div>
+    <div class="legend-item"><div class="legend-dot dot-red"></div> Rejected or exceeds second-party limit</div>
+    <div class="legend-item"><div class="legend-dot dot-gray"></div> Remaining days needed</div>
+  </div>
+</div>
+
+<p>Hover over any segment for a tooltip showing the exact number of days and the relevant status or firm name.</p>
+
+<div class="tip">
+  <strong>Only green days count toward the "Submit for Verification" button.</strong> The button to submit your log for firm verification only becomes available once you have 20 or more APSCA-approved days. Days that are still pending review or that have been rejected do not count toward this threshold.
+</div>
+
+<hr class="section-divider">
+
+<h2>The second-party day limit</h2>
+
+<p>If you have submitted audits conducted directly on behalf of a brand or retailer (rather than through an audit firm), those are classified as <strong>second-party audits</strong>. A maximum of <strong>10 second-party days</strong> can count toward your 20-day requirement.</p>
+
+<p>If you exceed this limit, the excess days will appear in <strong>red</strong> on the progress bar. Those days are still recorded in your log but do not count toward your requirement.</p>
+
+<div class="screenshot-placeholder">Screenshot: progress bar showing red segment with tooltip indicating days that exceed the second-party limit</div>
+
+<div class="warning">
+  <strong>Submitting an audit that will exceed your second-party limit</strong><br>
+  The system will warn you during submission if the audit you are submitting will push you over the 10-day limit. You can still submit — the audit will be recorded — but the excess days will not count toward your 20-day requirement.
+</div>
+
+<hr class="section-divider">
+
+<h2>What triggers a manual review flag?</h2>
+
+<p>Your submission will be automatically sent for manual review by APSCA staff if any of the following apply:</p>
+
+<ul>
+  <li>You selected <strong>"Other"</strong> for the standard, brand, or audit firm</li>
+  <li>The system detected a <strong>potential duplicate</strong> — a submission with the same start date, end date, and standard as an existing entry</li>
+</ul>
+
+<p>A manual review flag does not mean your submission has been rejected. It means an APSCA staff member will review it before a decision is made. You will be notified by email once the review is complete.</p>
+
+<hr class="section-divider">
+
+<h2>Related articles</h2>
+
+<ul>
+  <li><a href="#">How to submit an audit experience entry</a></li>
+  <li><a href="#">How to submit your audit log for verification</a></li>
+  <li><a href="#">What to do if a submission is rejected</a></li>
+</ul>
+
+<p style="margin-top:40px; font-size:13px; color:#666;">Still have questions? Contact the APSCA Data Administrator at <a href="mailto:dataadministrator@theapsca.org">dataadministrator@theapsca.org</a>.</p>
+
+</body>
+</html>

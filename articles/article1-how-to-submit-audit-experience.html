@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to submit an audit experience entry</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #1a1a1a;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+
+  h1 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+  h2 { font-size: 18px; font-weight: 600; margin-top: 36px; margin-bottom: 10px; border-bottom: 1px solid #e0e0e0; padding-bottom: 6px; }
+  h3 { font-size: 15px; font-weight: 600; margin-top: 20px; margin-bottom: 6px; }
+
+  p { margin: 0 0 12px; }
+  ol, ul { margin: 0 0 12px; padding-left: 24px; }
+  li { margin-bottom: 6px; }
+
+  .intro-note {
+    background: #f0f7ff;
+    border-left: 4px solid #0069d9;
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 24px;
+  }
+
+  .screenshot-placeholder {
+    background: #f5f5f5;
+    border: 1px dashed #bbb;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 10px 0 16px;
+    font-size: 13px;
+    color: #666;
+  }
+  .screenshot-placeholder::before {
+    content: "📷 ";
+  }
+
+  .tip {
+    background: #fffbea;
+    border-left: 4px solid #f5a623;
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    margin: 10px 0 16px;
+    font-size: 14px;
+  }
+
+  .warning {
+    background: #fff4f4;
+    border-left: 4px solid #d0021b;
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    margin: 10px 0 16px;
+    font-size: 14px;
+  }
+
+  /* Path selector */
+  .path-selector {
+    margin: 28px 0 0;
+  }
+
+  .path-selector-label {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+
+  .path-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .path-btn {
+    padding: 10px 18px;
+    border: 2px solid #0069d9;
+    border-radius: 6px;
+    background: #fff;
+    color: #0069d9;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .path-btn:hover {
+    background: #e8f0fb;
+  }
+
+  .path-btn.active {
+    background: #0069d9;
+    color: #fff;
+  }
+
+  /* Path content sections */
+  .path-content {
+    display: none;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    background: #fafafa;
+  }
+
+  .path-content.visible {
+    display: block;
+  }
+
+  .path-content h2 {
+    margin-top: 0;
+    border-bottom-color: #ccc;
+  }
+
+  /* Placeholder path sections */
+  .path-placeholder {
+    background: #f5f5f5;
+    border: 1px dashed #bbb;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    display: none;
+    color: #666;
+    font-style: italic;
+  }
+
+  .path-placeholder.visible {
+    display: block;
+  }
+
+  /* Shared section after branch */
+  .shared-section {
+    display: none;
+  }
+  .shared-section.visible {
+    display: block;
+  }
+
+  .step-number {
+    display: inline-block;
+    background: #0069d9;
+    color: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    text-align: center;
+    line-height: 24px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    gap: 0;
+  }
+
+  .step-body {
+    flex: 1;
+  }
+
+  hr { border: none; border-top: 1px solid #e0e0e0; margin: 32px 0; }
+
+  .field-name {
+    font-weight: 600;
+    font-style: italic;
+  }
+
+  code {
+    background: #f0f0f0;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<h1>How to submit an audit experience entry</h1>
+
+<p><strong>Applies to:</strong> Auditors &nbsp;|&nbsp; <strong>Last updated:</strong> February 2026</p>
+
+<div class="intro-note">
+  <strong>New submission method launching now.</strong> You can now submit individual audit experience entries directly through your APSCA Online Account. Both this new method and the previous spreadsheet method are accepted until 1 April 2026. After that date, the new online form will be required.
+</div>
+
+<p>This article walks you through submitting a single audit experience entry. You will need to repeat this process for each audit you want to include in your audit log.</p>
+
+<hr>
+
+<h2>Before you begin</h2>
+<p>Make sure you have the following information ready:</p>
+<ul>
+  <li>The start and end dates of the audit</li>
+  <li>The number of days you spent onsite conducting the social audit</li>
+  <li>The standard or program the audit was conducted under</li>
+  <li>The city and country where the audit took place</li>
+  <li>The name of the audit firm you were working for at the time (if applicable)</li>
+</ul>
+
+<hr>
+
+<h2>Step 1 — Sign in to your APSCA Online Account</h2>
+
+<p>Go to <strong>theapsca.knack.com/apsca</strong> and sign in with your email address and password.</p>
+
+<div class="screenshot-placeholder">Screenshot: the login page with Email Address and Password fields and the Sign In button</div>
+
+<hr>
+
+<h2>Step 2 — Go to your Audit Log</h2>
+
+<p>Once signed in, you will land on your profile. Select the <strong>Audit Log</strong> tab from the navigation bar across the top of your profile.</p>
+
+<div class="screenshot-placeholder">Screenshot: the profile tab navigation bar with the Audit Log tab highlighted</div>
+
+<p>This opens your <strong>Audit Log Summary</strong> page. You will see your progress bar, any previous submissions in the <strong>Audit Log Activities</strong> table, and two buttons at the bottom: <strong>Add Audit Log</strong> and <strong>Submit For Verification</strong>.</p>
+
+<div class="screenshot-placeholder">Screenshot: the Audit Log Summary page showing the Add Audit Log button and the empty Audit Log Activities table</div>
+
+<hr>
+
+<h2>Step 3 — Open the submission form</h2>
+
+<p>Click <strong>Add Audit Log</strong>. A form titled <strong>Submit Audit Experience</strong> will open in a pop-up window.</p>
+
+<div class="screenshot-placeholder">Screenshot: the Submit Audit Experience pop-up with the Audit Log Submission heading</div>
+
+<hr>
+
+<h2>Step 4 — Observer/Shadow role question</h2>
+
+<p>The first question is: <em>"Were you in an Observer/Shadow role during the audit?"</em></p>
+
+<p>Select <strong>No</strong> if you were conducting the audit. Select <strong>Yes</strong> only if you were observing or shadowing another auditor.</p>
+
+<div class="warning">
+  <strong>Important:</strong> If you select Yes, you will not be able to proceed with this submission. Observer and shadow audit days cannot be counted towards your 20-day requirement.
+</div>
+
+<div class="screenshot-placeholder">Screenshot: the Observer/Shadow question with Yes and No radio buttons, and the tooltip showing the ineligibility note</div>
+
+<p>Select <strong>No</strong> and click <strong>NEXT</strong>.</p>
+
+<hr>
+
+<h2>Step 5 — Audit dates</h2>
+
+<p>Enter the <strong>Start date of the audit</strong> and the <strong>End date of the audit</strong> using the calendar picker or by typing in MM/DD/YYYY format.</p>
+
+<div class="screenshot-placeholder">Screenshot: the date fields with a calendar picker open showing February 2026</div>
+
+<p>Click <strong>NEXT</strong>.</p>
+
+<hr>
+
+<h2>Step 6 — Number of days onsite</h2>
+
+<p>Enter the <strong>total number of days you were onsite for the social audit</strong> using the <strong>+</strong> and <strong>–</strong> buttons, or type directly into the field.</p>
+
+<div class="tip">
+  <strong>What to count:</strong> Only count the days you spent conducting the social compliance audit. If the audit also included other activities — such as quality, CTPAT, biodiversity, or environmental assessments — do not include those days. Enter only the social audit days.
+</div>
+
+<p>Days can be entered in increments of 0.25, with a minimum of 0.5.</p>
+
+<div class="warning">
+  <strong>Validation:</strong> The number of days you enter cannot exceed the number of calendar days between your start and end dates. If you see a red error message, reduce the number of days before continuing.
+</div>
+
+<div class="screenshot-placeholder">Screenshot: the days field with the + and – stepper buttons, showing the helper text "Days can be entered in 0.25 day increments, with a minimum of 0.5"</div>
+
+<p>Click <strong>NEXT</strong>.</p>
+
+<hr>
+
+<h2>Step 7 — Select your audit standard type</h2>
+
+<p>The form now asks: <em>"What type of standard or audit protocol was used to conduct the audit?"</em></p>
+
+<p>Select the option that best describes the standard your audit was conducted under, then follow the steps for that path below.</p>
+
+<div class="path-selector">
+  <div class="path-selector-label">Which option applies to your audit?</div>
+  <div class="path-buttons">
+    <button class="path-btn" onclick="selectPath('a')">Multi-Stakeholder / Industry standard<br><small style="font-weight:400">(e.g. SMETA, BSCI, ICS, SA8000, WRAP)</small></button>
+    <button class="path-btn" onclick="selectPath('b')">Brand / Retailer / Sourcing Agent program<br><small style="font-weight:400">(program run by a brand, retailer, or buying agent)</small></button>
+    <button class="path-btn" onclick="selectPath('c')">Audit Firm standard<br><small style="font-weight:400">(program created by your audit firm)</small></button>
+  </div>
+</div>
+
+<!-- PATH A -->
+<div id="path-a" class="path-content">
+  <h2>Path A — Multi-Stakeholder / Industry standard</h2>
+
+  <h3>Step 8 — Select your program</h3>
+  <p>A dropdown labelled <strong>Select Program</strong> will appear. Click it and choose your program from the list. Common options include SMETA, BSCI, ICS Social Code of Conduct, SA8000, SLCP, WRAP, GoodWeave, and others.</p>
+
+  <div class="screenshot-placeholder">Screenshot: the Select Program dropdown open, showing a scrollable list of programs including GoodWeave, ICS Social Code of Conduct, SMETA, SA8000, SLCP, WRAP, and others</div>
+
+  <div class="tip">
+    <strong>Can't find your program?</strong> Tick the <strong>Other</strong> checkbox below the dropdown and type the program name in the text field that appears. Note that selecting Other will require manual review by APSCA staff before your submission is approved, which may take longer than usual.
+  </div>
+
+  <div class="screenshot-placeholder">Screenshot: the Other checkbox ticked, with the "Other Program" text field visible and the yellow warning banner "Selecting 'Other' will require manual review by APSCA staff"</div>
+
+  <p>Click <strong>NEXT</strong>.</p>
+
+  <h3>Step 9 — Select your audit firm</h3>
+  <p>The form asks: <em>"Which Member Firm did you conduct this audit on behalf of?"</em></p>
+  <p>Click the <strong>Select Audit Firm</strong> dropdown and choose your firm from the list.</p>
+
+  <div class="screenshot-placeholder">Screenshot: the Select Audit Firm dropdown open, showing a list of member firms including Bureau Veritas, Intertek, SGS, TUV International, UL LLC, DNV AS, and others</div>
+
+  <p>If your audit was not conducted on behalf of an APSCA Member Firm, tick <strong>Not APSCA Member Firm</strong> instead.</p>
+
+  <p>Click <strong>NEXT</strong>.</p>
+
+  <h3>Step 10 — CSCA supervisor member number (optional)</h3>
+  <p>If a CSCA-certified auditor was supervising your audit, you can enter their <strong>APSCA Member Number</strong> here. This field is optional — you can leave it blank and continue.</p>
+
+  <div class="tip">
+    If you enter a member number and it is not recognised, you will see a message: <em>"The APSCA member number entered does not exist in our system. Please verify and re-enter, or leave blank to continue."</em> You can still proceed by clicking NEXT with the field left blank.
+  </div>
+
+  <div class="screenshot-placeholder">Screenshot: the APSCA Member Number field with the validation warning message shown in red below it</div>
+
+  <p>Click <strong>NEXT</strong>.</p>
+</div>
+
+<!-- PATH B placeholder -->
+<div id="path-b" class="path-placeholder">
+  <strong>Brand / Retailer / Sourcing Agent path — coming soon.</strong> Steps for this path will be added here once recording is complete.
+</div>
+
+<!-- PATH C placeholder -->
+<div id="path-c" class="path-placeholder">
+  <strong>Audit Firm standard path — coming soon.</strong> Steps for this path will be added here once recording is complete.
+</div>
+
+<!-- SHARED STEPS AFTER BRANCH -->
+<div id="shared-after" class="shared-section">
+
+  <hr>
+
+  <h2>Step 11 — Location</h2>
+  <p>Enter the <strong>Country and City where the audit was conducted</strong>. Start typing the city name and select the correct option from the suggestions that appear. The location field is powered by Google Maps, so results will appear as you type.</p>
+
+  <div class="screenshot-placeholder">Screenshot: the Country and City field with "London" typed and a dropdown showing suggestions including "London, UK", "London, ON, Canada", "London, KY, USA"</div>
+
+  <p>Click <strong>NEXT</strong>.</p>
+
+  <hr>
+
+  <h2>Step 12 — Attestation</h2>
+  <p>Read the attestation statement carefully. It confirms that:</p>
+  <ul>
+    <li>The information you have provided is true and accurate</li>
+    <li>Your submission may be shared with your Member Firm and relevant parties for verification</li>
+    <li>Providing false or misleading information is a breach of the APSCA Code and may be referred to the APSCA Disciplinary Board</li>
+  </ul>
+  <p>Tick <strong>I acknowledge and agree to the above statement</strong> and click <strong>NEXT</strong>.</p>
+
+  <div class="screenshot-placeholder">Screenshot: the attestation screen with the three statement paragraphs and the acknowledgement checkbox</div>
+
+  <hr>
+
+  <h2>Step 13 — Review and submit</h2>
+  <p>A <strong>Summary</strong> screen will appear showing the details of your submission, including:</p>
+  <ul>
+    <li>Audit Firm</li>
+    <li>Days Counted Toward Requirement</li>
+    <li>Start Date and End Date</li>
+    <li>Whether Manual Review is needed</li>
+  </ul>
+
+  <div class="screenshot-placeholder">Screenshot: the Summary screen showing Audit Information and Audit Dates sections, with the BACK and SUBMIT buttons</div>
+
+  <p>Check that everything looks correct. If you need to make a change, click <strong>BACK</strong> to return to a previous step. When you are ready, click <strong>SUBMIT</strong>.</p>
+
+  <hr>
+
+  <h2>Step 14 — Confirmation</h2>
+  <p>A success message will appear: <em>"Your audit experience has been submitted. You can now close this form."</em></p>
+  <p>Click <strong>CLOSE</strong>.</p>
+
+  <div class="screenshot-placeholder">Screenshot: the success confirmation screen with the "Your audit experience has been submitted" message and the CLOSE button</div>
+
+  <hr>
+
+  <h2>What happens next</h2>
+  <p>After closing the form, you will be returned to your Audit Log Summary page. You will see:</p>
+  <ul>
+    <li>Your <strong>Audit Log Progress</strong> bar has updated to reflect your approved days</li>
+    <li>Your submission appears in the <strong>Audit Log Activities</strong> table with a <strong>Status</strong> of <em>Approved</em> and a <strong>Firm Verification Status</strong> of <em>Needs Verification</em></li>
+  </ul>
+
+  <div class="screenshot-placeholder">Screenshot: the Audit Log Summary page after submission, showing the progress bar at 10% and the submission row in the activities table with "Approved" status and "Needs Verification" firm verification status</div>
+
+  <div class="tip">
+    <strong>What does "Needs Verification" mean?</strong> Your submission has been received and approved by APSCA, but it still needs to be verified by your firm supervisor before it counts towards your 20-day requirement for Part 3 eligibility. See <em>How to submit your audit log to your firm for verification</em> for next steps.
+  </div>
+
+</div>
+
+<hr>
+
+<h2>Need help?</h2>
+<p>If you have questions or run into an issue, contact APSCA at <a href="mailto:dataadministrator@theapsca.org">dataadministrator@theapsca.org</a> or submit a support ticket through the Help Centre.</p>
+
+<script>
+  function selectPath(path) {
+    // Update button states
+    document.querySelectorAll('.path-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.closest('.path-btn').classList.add('active');
+
+    // Hide all path sections
+    document.querySelectorAll('.path-content, .path-placeholder').forEach(el => {
+      el.classList.remove('visible');
+    });
+
+    // Show selected path
+    document.getElementById('path-' + path).classList.add('visible');
+
+    // Show shared section after branch
+    document.getElementById('shared-after').classList.add('visible');
+
+    // Scroll to the revealed path section
+    setTimeout(() => {
+      document.getElementById('path-' + path).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  }
+</script>
+
+</body>
+</html>
