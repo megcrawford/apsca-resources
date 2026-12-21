@@ -308,7 +308,7 @@
         '- Content: the attached file, ' + fileBase() + '.html. Please paste it into an Elementor HTML widget.',
         '- The styling is already set up in Additional CSS, so please do not restyle it in Elementor.',
         '',
-        'Please let me know when it is ready to check. I will check it on a phone and with translate on.',
+        'Please let me know when it is live. I will check it on a phone and with translate on.',
         '',
         'Thanks!'
       ];
@@ -327,14 +327,13 @@
       return normAddress(a) === normAddress(b);
     }
     function replaceLine(oldUrl, address) {
-      var draft = ' Please build it as a draft or at a test address first, and keep the old page live until I have checked it.';
       if (!oldUrl) {
-        return '- This replaces an existing page.' + draft + ' Then move it to the address below, and if the old address is different, set up a 301 redirect from the old address to the new one.';
+        return '- This replaces an existing page. If its address is different from the one below, please set up a 301 redirect from the old address to the new one.';
       }
       if (sameAddress(oldUrl, address)) {
-        return '- This is a new version of the existing page at ' + oldUrl + '. The page address stays the same.' + draft + ' Then replace the content of the live page.';
+        return '- This is a new version of the existing page at ' + oldUrl + '. Please replace its content. The page address stays the same.';
       }
-      return '- This replaces the existing page at ' + oldUrl + ', and the address is changing.' + draft + ' Then publish it at the page address below and set up a 301 redirect from ' + oldUrl + ' to the new address, so old links still work.';
+      return '- This replaces the existing page at ' + oldUrl + ', and the address is changing. Please publish it at the page address below and set up a 301 redirect from ' + oldUrl + ' to the new address, so old links still work.';
     }
     document.querySelectorAll('input[name=pageType]').forEach(function (r) {
       r.addEventListener('change', function () {
