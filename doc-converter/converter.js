@@ -672,6 +672,8 @@
         if (k === 'version' && !self2.meta.version) self2.meta.version = v;
         if (k === 'document title' && !self2.meta.title) self2.meta.title = v;
         if (k === 'visibility') self2.meta.visibility = v;
+        if (k === 'next review' || k === 'next review date') self2.meta.nextReview = v;
+        if (k === 'approved by') self2.meta.approvedBy = v;
       });
     }
     return out.join('');
@@ -765,6 +767,10 @@
     if (/working notes/i.test(text)) conv.warn('The document contains working notes (for example an "Open items" annex). These usually should not be published.');
     if (conv.meta.visibility && !/public/i.test(conv.meta.visibility))
       conv.warn('Document control says Visibility is "' + conv.meta.visibility + '", not Public. Only Public documents go on the website.');
+    if (conv.meta.nextReview !== undefined && (!/\b(19|20)\d{2}\b/.test(conv.meta.nextReview) || /years?\b/i.test(conv.meta.nextReview)))
+      conv.warn('Next review in the document control table is "' + conv.meta.nextReview + '". It must be an actual date (the effective date plus the review cycle), not a rule such as "three years from approval". Fix it in Word and convert again.');
+    if (conv.meta.approvedBy !== undefined && !/board|president|ceo|chief|director|committee|council|lead|head|chair|function|officer|manager/i.test(conv.meta.approvedBy))
+      conv.warn('Approved by in the document control table is "' + conv.meta.approvedBy + '". Write the role or body that approved it (for example Board of Directors, or President & CEO), not a person\'s name. Fix it in Word and convert again.');
     if (!conv.meta.title) conv.warn('No document title was recognized. Was this file built from an APSCA template?');
     if (!conv.stats.headings) conv.warn('No section headings were recognized. Check the preview carefully.');
   }

@@ -11,7 +11,7 @@ The file is converted in your browser. Nothing is uploaded.
 1. Open the final, approved Word file in the converter.
 2. Read any warnings (draft wording, placeholders, a document that isn't Public) and fix them in Word first.
 3. Check the preview, on Desktop and Phone.
-4. Under **Send it to Pablo**, choose new page or replacement, copy the message, and post it on the website task in Productive with the downloaded HTML file attached.
+4. Under **Send it to Pablo**, choose new page or replacement. For a replacement, paste the current page address: if it differs from the new address (for example, a migrated document whose address now ends in its new number), the message asks Pablo for a 301 redirect. Copy the message, and post it on the website task in Productive with the downloaded HTML file attached. Check the task is assigned to Pablo with status Approved to start.
 5. Pablo pastes the HTML into an Elementor **HTML** widget on the document page.
 
 ## One-time website setup
