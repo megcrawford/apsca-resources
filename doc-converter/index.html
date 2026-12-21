@@ -137,7 +137,7 @@
 
       <div class="card">
         <h2>3. Send it to Pablo</h2>
-        <p class="hint" style="margin:0 0 .75rem">Post this message on the website task in Productive, and attach the HTML file.</p>
+        <p class="hint" style="margin:0 0 .75rem">Post this message on the website task in Productive and attach the HTML file. Check the task is assigned to Pablo and its status is Approved to start.</p>
         <div class="send-opts">
           <label class="checkbox"><input type="radio" name="pageType" value="new" checked> New page</label>
           <label class="checkbox"><input type="radio" name="pageType" value="replace"> Replaces an existing page</label>
@@ -345,7 +345,7 @@
     document.getElementById('copyMsg').addEventListener('click', function () {
       var ta = document.getElementById('pabloMsg');
       (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject()).then(function () {
-        toast('Message copied. Paste it in Productive and attach the HTML file.');
+        toast('Message copied. Paste it in Productive, attach the HTML file, assign the task to Pablo, and set it to Approved to start.');
       }).catch(function () { ta.focus(); ta.select(); toast('Press Ctrl+C to copy the message.'); });
     });
     document.getElementById('dlHtml2').addEventListener('click', function () {
