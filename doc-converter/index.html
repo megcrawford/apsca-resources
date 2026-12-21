@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APSCA document converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1B2C43; --teal-dark: #006F7E; --teal: #0DAEBD; --text: #1E242B;
+      --meta: #6B747D; --fill: #E6EAEE; --tint: #F2F5F7; --border: #D1D7DD;
+      --warn-bg: #FFF6E5; --warn-border: #E8B04B; --ok-bg: #E9F6F1; --ok-border: #3D9A77;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Noto Sans", Arial, sans-serif; color: var(--text); background: var(--tint); line-height: 1.5; }
+    header.app { background: #fff; border-bottom: 2px solid var(--teal); }
+    header.app .inner { max-width: 1200px; margin: 0 auto; padding: 1rem 1.25rem; display: flex; align-items: center; gap: 1rem; }
+    header.app img { height: 44px; }
+    header.app h1 { font-family: "Work Sans", Arial, sans-serif; font-size: 1.35rem; color: var(--navy); margin: 0; }
+    header.app p { margin: 0; color: var(--meta); font-size: 0.9rem; }
+    main { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; margin-bottom: 1.25rem; }
+    h2 { font-family: "Work Sans", Arial, sans-serif; font-size: 1.05rem; color: var(--navy); margin: 0 0 0.75rem; }
+    .drop {
+      border: 2px dashed var(--border); border-radius: 8px; padding: 2.25rem 1rem; text-align: center;
+      cursor: pointer; transition: border-color .15s, background .15s; background: #fff;
+    }
+    .drop:hover, .drop.over { border-color: var(--teal); background: #F5FCFD; }
+    .drop strong { display: block; font-family: "Work Sans", Arial, sans-serif; color: var(--navy); font-size: 1.1rem; margin-bottom: .25rem; }
+    .drop span { color: var(--meta); font-size: .9rem; }
+    .privacy { color: var(--meta); font-size: .85rem; margin: .75rem 0 0; }
+    details { margin-top: 1rem; font-size: .9rem; }
+    summary { cursor: pointer; color: var(--teal-dark); font-weight: 700; }
+    label { display: block; font-weight: 700; margin: .75rem 0 .25rem; font-size: .9rem; }
+    input[type=text] { width: 100%; padding: .5rem .6rem; border: 1px solid var(--border); border-radius: 6px; font: inherit; }
+    .hint { color: var(--meta); font-size: .85rem; margin: .25rem 0 0; }
+    .checkbox { display: flex; gap: .5rem; align-items: flex-start; font-weight: 400; }
+    .checkbox input { margin-top: .3rem; }
+    #result { display: none; }
+    .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .75rem; margin-bottom: 1rem; }
+    .summary div { background: var(--tint); border-radius: 6px; padding: .6rem .75rem; }
+    .summary b { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--meta); }
+    .summary span { font-weight: 700; color: var(--navy); word-break: break-word; }
+    .msgs { list-style: none; padding: 0; margin: 0 0 1rem; }
+    .msgs li { padding: .6rem .8rem; border-left: 4px solid var(--warn-border); background: var(--warn-bg); border-radius: 4px; margin-bottom: .5rem; font-size: .92rem; }
+    .msgs li.ok { border-color: var(--ok-border); background: var(--ok-bg); }
+    .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+    button, .btn {
+      font: inherit; font-weight: 700; font-size: .9rem; border-radius: 6px; padding: .55rem 1rem; cursor: pointer;
+      border: 1px solid var(--navy); background: var(--navy); color: #fff; text-decoration: none; display: inline-block;
+    }
+    button.secondary, .btn.secondary { background: #fff; color: var(--navy); }
+    button:hover, .btn:hover { opacity: .9; }
+    .tabs { display: flex; gap: .25rem; border-bottom: 1px solid var(--border); margin-bottom: 0; }
+    .tabs button { background: none; color: var(--meta); border: 0; border-bottom: 3px solid transparent; border-radius: 0; padding: .5rem .9rem; }
+    .tabs button[aria-selected=true] { color: var(--navy); border-bottom-color: var(--teal); }
+    .width-toggle { margin-left: auto; display: flex; gap: .25rem; align-items: center; font-size: .85rem; color: var(--meta); }
+    .width-toggle button { padding: .3rem .6rem; font-size: .8rem; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .frame-wrap { background: #fff; border: 1px solid var(--border); border-top: 0; padding: 1rem; display: flex; justify-content: center; }
+    iframe { width: 100%; height: 75vh; border: 1px solid var(--border); background: #fff; transition: width .2s; }
+    iframe.phone { width: 390px; }
+    textarea { width: 100%; height: 75vh; font-family: Consolas, Menlo, monospace; font-size: 12px; border: 1px solid var(--border); border-top: 0; padding: .75rem; resize: vertical; }
+    .toast { position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: .6rem 1rem; border-radius: 6px; font-size: .9rem; opacity: 0; transition: opacity .2s; pointer-events: none; }
+    .toast.show { opacity: 1; }
+    .error { color: #A12D2D; font-weight: 700; margin-top: .75rem; }
+    ol.steps { margin: 0; padding-left: 1.25rem; font-size: .92rem; }
+    ol.steps li { margin-bottom: .35rem; }
+  </style>
+</head>
+<body>
+  <header class="app">
+    <div class="inner">
+      <img src="assets/apsca-logo.png" alt="APSCA">
+      <div>
+        <h1>Document converter</h1>
+        <p>Turns an APSCA Word document into clean web HTML, ready for the website.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. Choose the final Word file</h2>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a Word file">
+        <strong>Drop a .docx file here, or click to choose one</strong>
+        <span>Use the approved, final version built from an APSCA template (GOV, POL, PRO, or REF)</span>
+      </div>
+      <input type="file" id="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+      <p class="privacy">The file is converted in your browser. It is not uploaded anywhere.</p>
+      <div class="error" id="error" role="alert"></div>
+
+      <details>
+        <summary>Settings</summary>
+        <label for="logoUrl">Logo address on the website</label>
+        <input type="text" id="logoUrl" placeholder="https://www.theapsca.org/wp-content/uploads/...">
+        <p class="hint">Upload the APSCA logo to the WordPress Media Library once and paste its address here. The tool remembers it on this computer. If you leave this blank, the logo hosted with this tool is used.</p>
+        <label class="checkbox"><input type="checkbox" id="inlineCss"> Include the stylesheet in the copied HTML</label>
+        <p class="hint">Only for testing, before the stylesheet has been added to the website. Once it's on the site, leave this off so every document page shares one stylesheet.</p>
+      </details>
+    </section>
+
+    <section id="result">
+      <div class="card">
+        <h2>2. Check it</h2>
+        <div class="summary" id="summary"></div>
+        <ul class="msgs" id="msgs"></ul>
+        <div class="actions">
+          <button id="copyBtn">Copy HTML for WordPress</button>
+          <button class="secondary" id="dlHtml">Download HTML file</button>
+          <button class="secondary" id="dlPreview">Download preview page</button>
+          <a class="btn secondary" href="apsca-doc.css" download>Download stylesheet</a>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-panel="preview">Preview</button>
+          <button role="tab" aria-selected="false" data-panel="code">HTML</button>
+          <div class="width-toggle" id="widthToggle">
+            View as
+            <button class="secondary" data-w="desktop">Desktop</button>
+            <button class="secondary" data-w="phone">Phone</button>
+          </div>
+        </div>
+        <div class="panel active" id="panel-preview">
+          <div class="frame-wrap"><iframe id="preview" title="Preview of the converted document"></iframe></div>
+        </div>
+        <div class="panel" id="panel-code">
+          <textarea id="code" readonly spellcheck="false" aria-label="Converted HTML"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Put it on the website</h2>
+        <ol class="steps">
+          <li>In WordPress, open the document page in Elementor (or create it from the document template).</li>
+          <li>Add an <b>HTML</b> widget and paste in the copied HTML. Replace the old content if you're updating a page.</li>
+          <li>Preview the page on a phone and with right-click translate before you publish.</li>
+          <li>Suggested page slug (the last part of the address): <code id="slugOut"></code></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/jszip.min.js"></script>
+  <script src="converter.js"></script>
+  <script>
+  (function () {
+    var drop = document.getElementById('drop');
+    var fileInput = document.getElementById('file');
+    var errorEl = document.getElementById('error');
+    var logoInput = document.getElementById('logoUrl');
+    var inlineCss = document.getElementById('inlineCss');
+    var cssText = '';
+    var last = null;
+    var defaultLogo = new URL('assets/apsca-logo.png', location.href).href;
+
+    logoInput.value = localStorage.getItem('apscaDocLogoUrl') || '';
+    logoInput.addEventListener('change', function () {
+      localStorage.setItem('apscaDocLogoUrl', logoInput.value.trim());
+      if (last) run(last.file);
+    });
+    inlineCss.addEventListener('change', function () { if (last) render(last.result); });
+
+    fetch('apsca-doc.css').then(function (r) { return r.text(); }).then(function (t) { cssText = t; if (last) render(last.result); });
+
+    drop.addEventListener('click', function () { fileInput.click(); });
+    drop.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+    fileInput.addEventListener('change', function () { if (fileInput.files[0]) run(fileInput.files[0]); fileInput.value = ''; });
+    ['dragenter', 'dragover'].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); });
+    });
+    ['dragleave', 'drop'].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); });
+    });
+    drop.addEventListener('drop', function (e) { var f = e.dataTransfer.files[0]; if (f) run(f); });
+
+    function run(file) {
+      errorEl.textContent = '';
+      if (!/\.docx$/i.test(file.name)) {
+        errorEl.textContent = 'Please choose a .docx file. Older .doc files need saving as .docx in Word first.';
+        return;
+      }
+      file.arrayBuffer().then(function (buf) {
+        return ApscaDocConverter.convert(buf, { logoUrl: logoInput.value.trim() || defaultLogo });
+      }).then(function (result) {
+        last = { file: file, result: result };
+        render(result);
+      }).catch(function (e) {
+        errorEl.textContent = e.message || String(e);
+      });
+    }
+
+    function snippet(result) {
+      if (!inlineCss.checked) return result.html;
+      var fonts = '@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@600;700&display=swap");\n';
+      return '<style>\n' + fonts + cssText + '\n</style>\n' + result.html;
+    }
+
+    function previewPage(result) {
+      var title = [result.meta.ref, result.meta.title].filter(Boolean).join(' ');
+      return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n' +
+        '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+        '<title>' + escapeHtml(title || 'APSCA document') + '</title>\n' +
+        '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@600;700&display=swap" rel="stylesheet">\n' +
+        '<style>\nbody{margin:0;background:#fff}\n' + cssText + '\n</style>\n</head>\n<body>\n' + result.html + '\n</body>\n</html>\n';
+    }
+
+    function render(result) {
+      document.getElementById('result').style.display = 'block';
+      var m = result.meta, s = result.stats;
+      var items = [
+        ['Document', [m.ref, m.title].filter(Boolean).join(' ') || 'Not recognized'],
+        ['Version', m.version || 'Not found'],
+        ['Visibility', m.visibility || 'Not stated'],
+        ['Found', s.headings + ' headings, ' + s.tables + ' tables' + (s.clauses ? ', ' + s.clauses + ' clauses' : '') + (s.lists ? ', ' + s.lists + ' lists' : '')]
+      ];
+      document.getElementById('summary').innerHTML = items.map(function (i) {
+        return '<div><b>' + i[0] + '</b><span>' + escapeHtml(i[1]) + '</span></div>';
+      }).join('');
+      var msgs = document.getElementById('msgs');
+      msgs.innerHTML = result.warnings.length
+        ? result.warnings.map(function (w) { return '<li>' + escapeHtml(w) + '</li>'; }).join('')
+        : '<li class="ok">No problems found. Check the preview, then copy the HTML.</li>';
+      document.getElementById('code').value = snippet(result);
+      document.getElementById('preview').srcdoc = previewPage(result);
+      document.getElementById('slugOut').textContent = m.slug || 'document-name';
+      document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.getElementById('copyBtn').addEventListener('click', function () {
+      var text = snippet(last.result);
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () {
+        toast('HTML copied. Paste it into an HTML widget in Elementor.');
+      }).catch(function () {
+        var ta = document.getElementById('code');
+        showPanel('code'); ta.focus(); ta.select();
+        toast('Press Ctrl+C to copy the selected HTML.');
+      });
+    });
+    document.getElementById('dlHtml').addEventListener('click', function () {
+      download(fileBase() + '.html', snippet(last.result));
+    });
+    document.getElementById('dlPreview').addEventListener('click', function () {
+      download(fileBase() + ' - preview.html', previewPage(last.result));
+    });
+
+    function fileBase() {
+      var m = last.result.meta;
+      var base = [m.ref, m.title].filter(function (x) { return x && !/x{3}/i.test(x); }).join(' ');
+      return (base || last.file.name.replace(/\.docx$/i, '')).replace(/[\\/:*?"<>|]+/g, '');
+    }
+
+    function download(name, text) {
+      var blob = new Blob([text], { type: 'text/html;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    }
+
+    document.querySelectorAll('.tabs [role=tab]').forEach(function (b) {
+      b.addEventListener('click', function () { showPanel(b.dataset.panel); });
+    });
+    function showPanel(name) {
+      document.querySelectorAll('.tabs [role=tab]').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.panel === name); });
+      document.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + name); });
+      document.getElementById('widthToggle').style.visibility = name === 'preview' ? 'visible' : 'hidden';
+    }
+    document.querySelectorAll('#widthToggle [data-w]').forEach(function (b) {
+      b.addEventListener('click', function () { document.getElementById('preview').classList.toggle('phone', b.dataset.w === 'phone'); });
+    });
+
+    function toast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 3000);
+    }
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+  })();
+  </script>
+</body>
+</html>
