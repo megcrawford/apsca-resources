@@ -3,7 +3,8 @@
 
    Matches the Word templates (POL-v2, PRO-v2, REF-v2, GOV-v3).
    Everything is scoped to .apsca-doc, so it cannot affect the rest of the
-   site or the legacy /resources/ pages.
+   site or the legacy /resources/ pages. Selectors start with "body" so
+   they win over the Elementor theme's own heading and table styles.
 
    Add once, site-wide (or on the document template only), then paste the
    converter's HTML into a page. Fonts: load Work Sans (600, 700) and
@@ -11,7 +12,7 @@
    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@600;700&display=swap" rel="stylesheet">
    ========================================================================== */
 
-.apsca-doc {
+body .apsca-doc {
   --navy: #1B2C43;        /* titles, section headings, labels */
   --teal-dark: #006F7E;   /* eyebrow, sub-section headings, links */
   --teal: #0DAEBD;        /* rule under the title block, note accents */
@@ -32,10 +33,10 @@
   color: var(--text);
   text-align: left;
 }
-.apsca-doc *, .apsca-doc *::before, .apsca-doc *::after { box-sizing: inherit; }
+body .apsca-doc *, body .apsca-doc *::before, body .apsca-doc *::after { box-sizing: inherit; }
 
 /* Title block: text left, logo right, no fills -------------------------- */
-.apsca-doc .doc-masthead {
+body .apsca-doc .doc-masthead {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -44,9 +45,9 @@
   border-bottom: 2px solid var(--teal);
   margin: 0 0 2rem;
 }
-.apsca-doc .doc-masthead-text { flex: 1 1 auto; min-width: 0; }
-.apsca-doc .doc-logo { width: 150px; max-width: 35%; height: auto; flex: 0 0 auto; }
-.apsca-doc .doc-eyebrow {
+body .apsca-doc .doc-masthead-text { flex: 1 1 auto; min-width: 0; }
+body .apsca-doc .doc-logo { width: 150px; max-width: 35%; height: auto; flex: 0 0 auto; }
+body .apsca-doc .doc-eyebrow {
   font-family: "Work Sans", Arial, sans-serif;
   font-weight: 700;
   font-size: 0.875rem;
@@ -55,7 +56,7 @@
   color: var(--teal-dark);
   margin: 0 0 0.25rem;
 }
-.apsca-doc h1 {
+body .apsca-doc h1 {
   font-family: "Work Sans", Arial, sans-serif;
   font-weight: 700;
   font-size: 2.25rem;
@@ -65,11 +66,11 @@
   padding: 0;
   border: 0;
 }
-.apsca-doc .doc-subline { font-size: 0.95rem; color: var(--meta); margin: 0; }
-.apsca-doc .doc-subline .sep { margin: 0 0.5em; }
+body .apsca-doc .doc-subline { font-size: 0.95rem; color: var(--meta); margin: 0; }
+body .apsca-doc .doc-subline .sep { margin: 0 0.5em; }
 
 /* Headings --------------------------------------------------------------- */
-.apsca-doc h2, .apsca-doc h3, .apsca-doc h4, .apsca-doc h5, .apsca-doc h6 {
+body .apsca-doc h2, body .apsca-doc h3, body .apsca-doc h4, body .apsca-doc h5, body .apsca-doc h6 {
   font-family: "Work Sans", Arial, sans-serif;
   font-weight: 700;
   line-height: 1.3;
@@ -78,20 +79,20 @@
   letter-spacing: normal;
 }
 /* "1  Purpose" */
-.apsca-doc .h-section {
+body .apsca-doc .h-section {
   font-size: 1.5rem;
   border-bottom: 1px solid var(--border);
   padding-bottom: 0.35rem;
   margin: 2.5rem 0 1rem;
 }
 /* "Part A: All information" */
-.apsca-doc .h-part { font-size: 1.25rem; margin: 2rem 0 0.75rem; }
+body .apsca-doc .h-part { font-size: 1.25rem; margin: 2rem 0 0.75rem; }
 /* "4.1  Categories of information" */
-.apsca-doc .h-sub { font-size: 1.1rem; color: var(--teal-dark); margin: 1.75rem 0 0.5rem; }
-.apsca-doc .sec-no { display: inline-block; min-width: 1.6em; margin-right: 0.35em; }
+body .apsca-doc .h-sub { font-size: 1.1rem; color: var(--teal-dark); margin: 1.75rem 0 0.5rem; }
+body .apsca-doc .sec-no { display: inline-block; min-width: 1.6em; margin-right: 0.35em; }
 
 /* Caps label above a table, e.g. DOCUMENT CONTROL */
-.apsca-doc .doc-label {
+body .apsca-doc .doc-label {
   font-family: "Work Sans", Arial, sans-serif;
   font-weight: 700;
   font-size: 0.95rem;
@@ -102,32 +103,32 @@
 }
 
 /* Body text --------------------------------------------------------------- */
-.apsca-doc p { margin: 0 0 0.75rem; }
-.apsca-doc ul, .apsca-doc ol { padding-left: 1.5rem; margin: 0 0 1rem; }
-.apsca-doc ul { list-style: disc; }
-.apsca-doc ul ul { list-style: circle; margin: 0.35rem 0 0.5rem; }
-.apsca-doc ol ol, .apsca-doc ol ul, .apsca-doc ul ol { margin: 0.35rem 0 0.5rem; }
-.apsca-doc li { margin: 0 0 0.4rem; }
-.apsca-doc a { color: var(--teal-dark); text-decoration: underline; }
-.apsca-doc a:hover { color: var(--navy); }
-.apsca-doc .doc-note { color: var(--meta); font-size: 0.95rem; }
+body .apsca-doc p { margin: 0 0 0.75rem; }
+body .apsca-doc ul, body .apsca-doc ol { padding-left: 1.5rem; margin: 0 0 1rem; }
+body .apsca-doc ul { list-style: disc; }
+body .apsca-doc ul ul { list-style: circle; margin: 0.35rem 0 0.5rem; }
+body .apsca-doc ol ol, body .apsca-doc ol ul, body .apsca-doc ul ol { margin: 0.35rem 0 0.5rem; }
+body .apsca-doc li { margin: 0 0 0.4rem; }
+body .apsca-doc a { color: var(--teal-dark); text-decoration: underline; }
+body .apsca-doc a:hover { color: var(--navy); }
+body .apsca-doc .doc-note { color: var(--meta); font-size: 0.95rem; }
 
 /* Numbered clauses: number in its own column, text aligned beside it */
-.apsca-doc .clause { display: grid; grid-template-columns: 3.5rem 1fr; column-gap: 0.25rem; }
-.apsca-doc .clause-no { font-weight: 700; color: var(--navy); }
+body .apsca-doc .clause { display: grid; grid-template-columns: 3.5rem 1fr; column-gap: 0.25rem; }
+body .apsca-doc .clause-no { font-weight: 700; color: var(--navy); }
 
 /* "In practice" notes: guidance, lighter than the requirements */
-.apsca-doc .in-practice {
+body .apsca-doc .in-practice {
   background: var(--tint);
   border-left: 3px solid var(--teal);
   padding: 0.75rem 1rem;
   margin: 0 0 1rem 3.75rem;
 }
-.apsca-doc .in-practice p:last-child { margin-bottom: 0; }
+body .apsca-doc .in-practice p:last-child { margin-bottom: 0; }
 
 /* Tables: grey label fill, thin grey borders, no bright colors ---------- */
-.apsca-doc .table-wrap { overflow-x: auto; margin: 0 0 1.5rem; -webkit-overflow-scrolling: touch; }
-.apsca-doc table {
+body .apsca-doc .table-wrap { overflow-x: auto; margin: 0 0 1.5rem; -webkit-overflow-scrolling: touch; }
+body .apsca-doc table {
   width: 100%;
   border-collapse: collapse;
   border: 1px solid var(--border);
@@ -135,7 +136,7 @@
   line-height: 1.5;
   margin: 0;
 }
-.apsca-doc th, .apsca-doc td {
+body .apsca-doc th, body .apsca-doc td {
   border: 1px solid var(--border);
   padding: 0.6rem 0.8rem;
   text-align: left;
@@ -144,14 +145,14 @@
   color: var(--text);
   font-weight: 400;
 }
-.apsca-doc th { background: var(--fill); color: var(--label); font-weight: 700; }
-.apsca-doc td p:last-child, .apsca-doc th p:last-child,
-.apsca-doc td ul:last-child, .apsca-doc td ol:last-child { margin-bottom: 0; }
-.apsca-doc .doc-control th { width: 30%; }
-.apsca-doc .doc-control td { font-weight: 700; }
+body .apsca-doc th { background: var(--fill); color: var(--label); font-weight: 700; }
+body .apsca-doc td p:last-child, body .apsca-doc th p:last-child,
+body .apsca-doc td ul:last-child, body .apsca-doc td ol:last-child { margin-bottom: 0; }
+body .apsca-doc .doc-control th { width: 30%; }
+body .apsca-doc .doc-control td { font-weight: 700; }
 
 /* Footer line: title · ref · version */
-.apsca-doc .doc-footer {
+body .apsca-doc .doc-footer {
   border-top: 1px solid var(--border);
   margin-top: 3rem;
   padding-top: 0.75rem;
@@ -161,24 +162,24 @@
 
 /* Phones ------------------------------------------------------------------ */
 @media (max-width: 640px) {
-  .apsca-doc { padding: 1.25rem 1rem 2rem; }
-  .apsca-doc h1 { font-size: 1.75rem; }
-  .apsca-doc .h-section { font-size: 1.3rem; }
-  .apsca-doc .doc-masthead { flex-direction: column-reverse; align-items: flex-start; gap: 1rem; }
-  .apsca-doc .doc-logo { width: 120px; max-width: 50%; }
-  .apsca-doc .clause { grid-template-columns: 3rem 1fr; }
-  .apsca-doc .in-practice { margin-left: 0; }
+  body .apsca-doc { padding: 1.25rem 1rem 2rem; }
+  body .apsca-doc h1 { font-size: 1.75rem; }
+  body .apsca-doc .h-section { font-size: 1.3rem; }
+  body .apsca-doc .doc-masthead { flex-direction: column-reverse; align-items: flex-start; gap: 1rem; }
+  body .apsca-doc .doc-logo { width: 120px; max-width: 50%; }
+  body .apsca-doc .clause { grid-template-columns: 3rem 1fr; }
+  body .apsca-doc .in-practice { margin-left: 0; }
   /* stack the two-column document control table */
-  .apsca-doc .doc-control tr, .apsca-doc .doc-control th, .apsca-doc .doc-control td { display: block; width: 100%; }
-  .apsca-doc .doc-control th { border-bottom: 0; }
+  body .apsca-doc .doc-control tr, body .apsca-doc .doc-control th, body .apsca-doc .doc-control td { display: block; width: 100%; }
+  body .apsca-doc .doc-control th { border-bottom: 0; }
 }
 
 /* Print: close to the Word layout ---------------------------------------- */
 @media print {
-  .apsca-doc { max-width: none; padding: 0; font-size: 10pt; }
-  .apsca-doc h1 { font-size: 24pt; }
-  .apsca-doc .h-section { font-size: 14pt; break-after: avoid; }
-  .apsca-doc .h-part, .apsca-doc .h-sub { break-after: avoid; }
-  .apsca-doc tr, .apsca-doc .clause, .apsca-doc .in-practice { break-inside: avoid; }
-  .apsca-doc .table-wrap { overflow: visible; }
+  body .apsca-doc { max-width: none; padding: 0; font-size: 10pt; }
+  body .apsca-doc h1 { font-size: 24pt; }
+  body .apsca-doc .h-section { font-size: 14pt; break-after: avoid; }
+  body .apsca-doc .h-part, body .apsca-doc .h-sub { break-after: avoid; }
+  body .apsca-doc tr, body .apsca-doc .clause, body .apsca-doc .in-practice { break-inside: avoid; }
+  body .apsca-doc .table-wrap { overflow: visible; }
 }
