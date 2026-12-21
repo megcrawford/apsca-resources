@@ -145,6 +145,7 @@
         <div id="oldUrlWrap" style="display:none">
           <label for="oldUrl">Address of the page it replaces</label>
           <input type="text" id="oldUrl" placeholder="https://theapsca.org/resources/...">
+          <p class="hint" id="oldUrlNote" aria-live="polite"></p>
         </div>
         <label for="pabloMsg">Message for Pablo</label>
         <textarea id="pabloMsg" class="msg-box" spellcheck="true" aria-label="Message for Pablo"></textarea>
@@ -302,18 +303,38 @@
         '',
         'Please publish ' + (name || 'the attached document') + ver + ' on the website.',
         '',
-        replacing
-          ? '- This replaces the existing page' + (oldUrl ? ' at ' + oldUrl : '') + '. Please build it as a draft or at a test address first and keep the old page live. Once I have checked it, move it to the address below and redirect the old address if it is different.'
-          : '- This is a new page.',
+        replacing ? replaceLine(oldUrl, address) : '- This is a new page.',
         '- Page address: ' + address,
         '- Content: the attached file, ' + fileBase() + '.html. Please paste it into an Elementor HTML widget.',
-        '- The styling is already set up in Additional CSS, so please don\'t restyle it in Elementor.',
+        '- The styling is already set up in Additional CSS, so please do not restyle it in Elementor.',
         '',
-        'Let me know when it\'s live and I\'ll check it on a phone and with translate on.',
+        'Please let me know when it is ready to check. I will check it on a phone and with translate on.',
         '',
         'Thanks!'
       ];
       document.getElementById('pabloMsg').value = lines.join('\n');
+      var note = document.getElementById('oldUrlNote');
+      var moving = replacing && oldUrl && sameAddress(oldUrl, address) === false;
+      note.textContent = !replacing || !oldUrl ? '' : moving
+        ? 'The address is changing (for example, a migrated document now ends in its new number). The message asks Pablo to redirect the old address to the new page.'
+        : 'The address stays the same, so no redirect is needed.';
+    }
+
+    function normAddress(u) {
+      return String(u).trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/[?#].*$/, '').replace(/\/+$/, '');
+    }
+    function sameAddress(a, b) {
+      return normAddress(a) === normAddress(b);
+    }
+    function replaceLine(oldUrl, address) {
+      var draft = ' Please build it as a draft or at a test address first, and keep the old page live until I have checked it.';
+      if (!oldUrl) {
+        return '- This replaces an existing page.' + draft + ' Then move it to the address below, and if the old address is different, set up a 301 redirect from the old address to the new one.';
+      }
+      if (sameAddress(oldUrl, address)) {
+        return '- This is a new version of the existing page at ' + oldUrl + '. The page address stays the same.' + draft + ' Then replace the content of the live page.';
+      }
+      return '- This replaces the existing page at ' + oldUrl + ', and the address is changing.' + draft + ' Then publish it at the page address below and set up a 301 redirect from ' + oldUrl + ' to the new address, so old links still work.';
     }
     document.querySelectorAll('input[name=pageType]').forEach(function (r) {
       r.addEventListener('change', function () {
