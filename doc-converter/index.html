@@ -69,6 +69,9 @@
     .error { color: #A12D2D; font-weight: 700; margin-top: .75rem; }
     ol.steps { margin: 0; padding-left: 1.25rem; font-size: .92rem; }
     ol.steps li { margin-bottom: .35rem; }
+    .send-opts { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .send-opts label { margin: 0; }
+    textarea.msg-box { height: 18rem; border-top: 1px solid var(--border); border-radius: 6px; font-family: "Noto Sans", Arial, sans-serif; font-size: .92rem; line-height: 1.5; }
   </style>
 </head>
 <body>
@@ -133,13 +136,23 @@
       </div>
 
       <div class="card">
-        <h2>3. Put it on the website</h2>
-        <ol class="steps">
-          <li>In WordPress, open the document page in Elementor (or create it from the document template).</li>
-          <li>Add an <b>HTML</b> widget and paste in the copied HTML. Replace the old content if you're updating a page.</li>
-          <li>Preview the page on a phone and with right-click translate before you publish.</li>
-          <li>Page address: <code id="slugOut"></code> (title, then reference number)</li>
-        </ol>
+        <h2>3. Send it to Pablo</h2>
+        <p class="hint" style="margin:0 0 .75rem">Post this message on the website task in Productive, and attach the HTML file.</p>
+        <div class="send-opts">
+          <label class="checkbox"><input type="radio" name="pageType" value="new" checked> New page</label>
+          <label class="checkbox"><input type="radio" name="pageType" value="replace"> Replaces an existing page</label>
+        </div>
+        <div id="oldUrlWrap" style="display:none">
+          <label for="oldUrl">Address of the page it replaces</label>
+          <input type="text" id="oldUrl" placeholder="https://theapsca.org/resources/...">
+        </div>
+        <label for="pabloMsg">Message for Pablo</label>
+        <textarea id="pabloMsg" class="msg-box" spellcheck="true" aria-label="Message for Pablo"></textarea>
+        <div class="actions" style="margin-top:.75rem">
+          <button id="copyMsg">Copy message</button>
+          <button class="secondary" id="dlHtml2">Download HTML file to attach</button>
+        </div>
+        <p class="hint">You can edit the message before you copy it.</p>
       </div>
     </section>
   </main>
@@ -228,7 +241,7 @@
         : '<li class="ok">No problems found. Check the preview, then copy the HTML.</li>';
       document.getElementById('code').value = snippet(result);
       document.getElementById('preview').srcdoc = previewPage(result);
-      document.getElementById('slugOut').textContent = 'theapsca.org/resources/' + (m.slug || 'document-title-ref') + '/';
+      writeMessage();
       document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
@@ -274,6 +287,49 @@
     }
     document.querySelectorAll('#widthToggle [data-w]').forEach(function (b) {
       b.addEventListener('click', function () { document.getElementById('preview').classList.toggle('phone', b.dataset.w === 'phone'); });
+    });
+
+    function writeMessage() {
+      if (!last) return;
+      var m = last.result.meta;
+      var name = [m.title, m.ref].filter(Boolean).join(' (') + (m.ref ? ')' : '');
+      var ver = m.version ? ', version ' + m.version : '';
+      var address = 'https://theapsca.org/resources/' + (m.slug || 'document-title-ref') + '/';
+      var replacing = document.querySelector('input[name=pageType]:checked').value === 'replace';
+      var oldUrl = document.getElementById('oldUrl').value.trim();
+      var lines = [
+        'Hi Pablo,',
+        '',
+        'Please publish ' + (name || 'the attached document') + ver + ' on the website.',
+        '',
+        replacing
+          ? '- This replaces the existing page' + (oldUrl ? ' at ' + oldUrl : '') + '. Please build it as a draft or at a test address first and keep the old page live. Once I have checked it, move it to the address below and redirect the old address if it is different.'
+          : '- This is a new page.',
+        '- Page address: ' + address,
+        '- Content: the attached file, ' + fileBase() + '.html. Please paste it into an Elementor HTML widget.',
+        '- The styling is already set up in Additional CSS, so please don\'t restyle it in Elementor.',
+        '',
+        'Let me know when it\'s live and I\'ll check it on a phone and with translate on.',
+        '',
+        'Thanks!'
+      ];
+      document.getElementById('pabloMsg').value = lines.join('\n');
+    }
+    document.querySelectorAll('input[name=pageType]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        document.getElementById('oldUrlWrap').style.display = document.querySelector('input[name=pageType]:checked').value === 'replace' ? 'block' : 'none';
+        writeMessage();
+      });
+    });
+    document.getElementById('oldUrl').addEventListener('input', writeMessage);
+    document.getElementById('copyMsg').addEventListener('click', function () {
+      var ta = document.getElementById('pabloMsg');
+      (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject()).then(function () {
+        toast('Message copied. Paste it in Productive and attach the HTML file.');
+      }).catch(function () { ta.focus(); ta.select(); toast('Press Ctrl+C to copy the message.'); });
+    });
+    document.getElementById('dlHtml2').addEventListener('click', function () {
+      download(fileBase() + '.html', snippet(last.result));
     });
 
     function toast(msg) {
