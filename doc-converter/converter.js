@@ -845,7 +845,7 @@
             (footer ? '<footer class="doc-footer">' + footer + '</footer>\n' : '') + '</div>';
           var plain = body.textContent || '';
           checks(conv, html, plain);
-          conv.meta.slug = slug([conv.meta.ref, conv.meta.title].filter(function (x) { return x && !/x{3}/i.test(x); }).join(' '));
+          conv.meta.slug = slug([conv.meta.title, conv.meta.ref].filter(function (x) { return x && !/x{3}/i.test(x); }).join(' '));
           return { html: html, meta: conv.meta, warnings: conv.warnings, stats: conv.stats };
         });
       });

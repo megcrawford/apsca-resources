@@ -138,7 +138,7 @@
           <li>In WordPress, open the document page in Elementor (or create it from the document template).</li>
           <li>Add an <b>HTML</b> widget and paste in the copied HTML. Replace the old content if you're updating a page.</li>
           <li>Preview the page on a phone and with right-click translate before you publish.</li>
-          <li>Suggested page slug (the last part of the address): <code id="slugOut"></code></li>
+          <li>Page address: <code id="slugOut"></code> (title, then reference number)</li>
         </ol>
       </div>
     </section>
@@ -228,7 +228,7 @@
         : '<li class="ok">No problems found. Check the preview, then copy the HTML.</li>';
       document.getElementById('code').value = snippet(result);
       document.getElementById('preview').srcdoc = previewPage(result);
-      document.getElementById('slugOut').textContent = m.slug || 'document-name';
+      document.getElementById('slugOut').textContent = 'theapsca.org/resources/' + (m.slug || 'document-title-ref') + '/';
       document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
